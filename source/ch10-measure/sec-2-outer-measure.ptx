@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<section xml:id="sec-2-outer-measure" xmlns:xi="http://www.w3.org/2001/XInclude">
+<section xml:id="sec-outer-measure" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Outer measure</title>
 
 <p>Remember that our goal is to find a more general way to measure sets of real numbers. In this section, we'll see how we can take the idea of measuring intervals and use it to begin measuring some other sets.</p>
 
 <p>First, here's a variation on the idea of an open cover, which we first saw in Section 5.3:</p>
 
-<definition xml:id="def-countable-cover">
+<definition xml:id="outer-def-countable-cover">
 	<title>Countable open cover</title>
 	<p>A <term>countable open cover</term> of a set <m>A</m> is a countable collection of open intervals <m>\{I_{n}\}</m> where <me>A \subseteq \displaystyle\bigcup_{n} I_{n}.</me></p>
 </definition>
@@ -22,7 +22,7 @@ A regular open cover could have uncountably many sets.</p>
 
 
 <example>
-	<title>Four of open covers of <m>[0,1]</m></title>
+	<title>Four open covers of <m>[0,1]</m></title>
 	<p>Here are four examples of open covers of <m>[0,1]</m>:</p>
 	<ol>
 		<li><m>C = \{ (x - 0.1, x + 0.1 ) : x \in [0,1] \}</m></li>
@@ -36,7 +36,7 @@ A regular open cover could have uncountably many sets.</p>
 
 <p>We use this idea of being <q>covered by open intervals</q> to define our first attempt at a measure:</p>
 
-<definition xml:id="def-outer-measure">
+<definition xml:id="outer-def-outer-measure">
 	<title>Outer measure</title>
 	<p>The <term>outer measure</term> of a set <m>A</m>, denoted <m>\meso{A}</m>, is defined as:
 	<md>\meso{A} = \inf_{A \subseteq \cup \{I_{n}\}} \sum \len{I_{n}},</md>
@@ -52,7 +52,7 @@ A regular open cover could have uncountably many sets.</p>
 
 The idea is that, if we can cover a set with open intervals, then the sum of the lengths of those intervals is an overestimate for the set's true measure (that's the <q>outer</q> part). Note that the intervals need not be disjoint. But there are lots of ways to cover a set with open intervals, and some of them waste a lot of space while others waste very little. If we take the infimum across all possible ways to cover the set with open intervals, then we hopefully get close to the true measure of the set. Let's look at some examples.</p>
 
-<example xml:id="ex-okzero">
+<example xml:id="outer-ex-okzero">
 	<title>Outer measure agrees with measure zero</title>
 	<p>The definition of <q>outer measure</q> agrees with our earlier definition of <q>measure zero</q> (Definition 8.23) in the case <m>\meso{A} = 0</m>.</p>
 	
@@ -61,7 +61,7 @@ The idea is that, if we can cover a set with open intervals, then the sum of the
 	<p>Conversely, if <m>\meso{A} = 0</m> then by the Suprema Analytically theorem (1.24), for any <m>\ve > 0</m> there exists a countable open cover such that <m>\sum \ell(I_{n}) \lt 0 + \ve</m>, which is exactly what the definition of <q>measure zero</q> requires.</p>
 </example>
 
-<example xml:id="ex-interval-01">
+<example xml:id="outer-ex-interval-01">
 	<title>The outer measure of <m>[0,1]</m></title>
 	<p>Let <m>A = [0,1]</m>. We really <em>really</em> want <m>\meso{A} = 1</m> or else this outer measure idea won't make any sense at all. So let's show that it works as expected. Buckle in.</p>
 	
@@ -73,7 +73,7 @@ The idea is that, if we can cover a set with open intervals, then the sum of the
 	<md>(a_{1}, b_{1}), (a_{2}, b_{2}), \ldots, (a_{k},b_{k})</md> <!-- Must this be in a paragraph? -->
 	<p>so that each <m>b_{i-1} \in (a_{i}, b_{i})</m> and together the intervals completely cover <m>[0,1]</m>, that is, <m>[0,1] \subseteq \cup_{i=1}^{k} (a_{i}, b_{i})</m>. Notice that we can do this because <m>\mathcal{I}</m> covers <m>[0,1]</m>, and this process must end with a finite number of intervals because <m>\mathcal{I}</m> is finite by assumption.</p>
 	
-	<figure xml:id="fig-overlapping-intervals">
+	<figure xml:id="outer-fig-overlapping-intervals">
 		<image source="images/outer-overlapping-intervals.png" width="90%" />
 		<shortdescription>An illustration of the overlapping intervals described in the text.</shortdescription>
 		<caption>A minimal cover of <m>[0,1]</m> constructed step by step.</caption>
@@ -82,13 +82,16 @@ The idea is that, if we can cover a set with open intervals, then the sum of the
 	<p>Now let's calculate the total length of these intervals:</p>
 	
 	<md>
-		<mrow>\sum_{i=1}^{k} \len{a_{i},b_{i}} \amp= (b_{1} - a_{1}) + (b_{2} - a_{2}) + \cdots + (b_{k-1} - a_{k-1}) + (b_{k}-a_{k})</mrow>
-		<mrow>\amp= (b_{k} - a_{k}) + (b_{k-1} - a_{k-1}) + \cdots + (b_{2} - a_{2}) + (b_{1}-a_{1})</mrow>
-		<mrow number="yes" xml:id="eq-outer-telescope">\amp= b_{k} - (a_{k} - b_{k-1}) - (a_{k-1} - b_{k-2}) - \cdots - (a_{i} - b_{i-1}) - \cdots - (a_{2} - b_{1}) - a_{1}.</mrow>
+		<mrow>\sum_{i=1}^{k} \len{a_{i},b_{i}} =\amp (b_{1} - a_{1}) + (b_{2} - a_{2}) + \cdots</mrow>
+		<mrow>						\amp\cdots+ (b_{k-1} - a_{k-1}) + (b_{k}-a_{k})</mrow>
+		<mrow>=\amp (b_{k} - a_{k}) + (b_{k-1} - a_{k-1}) + \cdots </mrow>
+		<mrow>						\amp\cdots+ (b_{2} - a_{2}) + (b_{1}-a_{1})</mrow>
+		<mrow number="yes" xml:id="outer-eq-outer-telescope">=\amp b_{k} - (a_{k} - b_{k-1}) - (a_{k-1} - b_{k-2}) - \cdots</mrow>
+		<mrow> 						\amp\cdots - (a_{i} - b_{i-1}) - \cdots - (a_{2} - b_{1}) - a_{1}.</mrow>
 	</md>
 	<p>The second line just writes the first line in reverse order. The third line is a clever trick: We regroup the <m>a</m>'s and <m>b</m>'s, shifting each set of parentheses one term to the right and attending really carefully to negative signs.</p> <!-- Be sure you can see why the subtraction and negatives work out correctly.-->
 	
-	<p>Remember that we chose these intervals to overlap, which we wrote as: <m>b_{i-1} \in (a_{i}, b_{i})</m>. Thus <m>a_{i} \lt b_{i-1}</m>, and so each regrouped term in <xref ref="eq-outer-telescope" /> is negative: <m>a_{i} - b_{i-1} \lt 0</m>. So each term subtracts a negative amount, also known as adding a positive amount: <m>-(a_{i}-b_{i-1}) > 0</m>. That lets us make a big estimate:</p>
+	<p>Remember that we chose these intervals to overlap, which we wrote as: <m>b_{i-1} \in (a_{i}, b_{i})</m>. Thus <m>a_{i} \lt b_{i-1}</m>, and so each regrouped term in <xref ref="outer-eq-outer-telescope" /> is negative: <m>a_{i} - b_{i-1} \lt 0</m>. So each term subtracts a negative amount, also known as adding a positive amount: <m>-(a_{i}-b_{i-1}) > 0</m>. That lets us make a big estimate:</p>
 	<md>
 		b_{k} - (a_{k} - b_{k-1}) - (a_{k-1} - b_{k-2}) - \cdots - (a_{i} - b_{i-1}) - \cdots - (a_{2} - b_{1}) - a_{1} > b_{k} - a_{1}.
 	</md>
@@ -101,5 +104,70 @@ The idea is that, if we can cover a set with open intervals, then the sum of the
 	<p>Putting together the two inequalities, we must have that <m>\meso{[0,1]} = 1</m>.</p>
 </example>
 
+<p>That was, I hope you'll agree, a <em>lot</em> of work for rather minimal payoff. But it's a good idea to make sure that a new definition gives sensible results in simple cases. We can generalize the work above to get the following result:</p>
+
+<theorem>
+	<title><m>\meso{\text{interval}} = \text{length}</m></title>
+	<statement>
+		<p>If <m>A</m> is any finite interval of the form <m>[a,b]</m>, <m>[a,b)</m>, <m>(a,b]</m>, or <m>(a,b)</m>, then <m>\meso{A} = b-a</m>.</p>
+	</statement>
+</theorem>
+
+<p>Here's a nicer example:</p>
+
+<example xml:id="outer-ex-measure-empty-set">
+	<title><m>\meso{\emptyset} = 0</m></title>
+	<p>Let's show that <m>\meso{\emptyset} = 0</m>. First notice that <em>every</em> collection of open sets, no matter how big or how small, is an open cover of the empty set. After all, every element of the empty set is contained in any random set you choose.</p>
+	
+	<p>In particular, let <m>\ve \gt 0</m> and consider the interval <m>(0, \ve)</m>. This interval is an open cover of the empty set, and <m>\len{0, \ve} = \ve</m>. Since we've found one particular open cover of <m>\emptyset</m>, the infimum in the definition of <m>\meson</m> must be that small or smaller. So, <m>\meso{\emptyset} \leq \ve</m> for all <m>\ve</m>, which implies that <m>\meso{\emptyset} = 0</m>.</p>
+	
+	<p>Notice that this implicitly uses the fact that <m>\meson \geq 0</m>, that is, the nonnegativity property of measures. This should really be proved formally, which is why it's <xref ref="outer-ex-nonneg" />.</p>
+</example>
+
+<p>Another handy fact to notice is that <m>\meson</m> is defined for <em>every</em> set:</p>
+
+<theorem>
+	<statement>
+		<p>For any set <m>A \subseteq \R</m>, the outer measure exists and is either a real number or <m>\infty</m>.</p>
+	</statement>
+	<proof>
+		<p>We will only outline this proof. Note that <m>\meson</m> is defined as the infimum of a set of countable open covers. That set is nonempty, because every set <m>A</m> can be covered by the open interval <m>(-\infty, \infty)</m>. So in general, by completeness, the infimum of that set must exist and hence <m>\meson</m> exists. The only problem happens if every open cover gives <m>\sum \ell(I_{n}) = \infty</m>, that is, <em>no</em> open cover has a finite <q>length</q>. In that case, we simply define <m>\meso{A} = \infty</m>. For example, <m>\meso{\R} = \infty</m>.</p>
+	</proof>
+</theorem>
+
+<p>Next is a utility result:</p>
+
+<theorem xml:id="outer-thm-mesotri">
+	<title>Outer measure subadditivity</title>
+	<statement>
+		<p>If <m>\{A_{n}\}</m> is a countable collection of sets, then</p>
+		<md>\meso{\bigcup A_{n}} \leq \sum \meso{A_{n}}.</md>
+	</statement>
+</theorem>
+
+<p>We won't prove this one, but we will think about it a bit more. First, note that this isn't quite the same as countable additivity, because the sets need not be disjoint. The theorem says, in words, that if you take the union of a countable collection of sets, you can <em>estimate</em> its outer measure by just summing up the measures of each individual set, even if some of them overlap. This is extremely similar to a set-focused version of the triangle inequality, and it's called <term>subadditivity</term>. In fact, if your countable collection of sets is just <m>\{A, B\}</m>, Theorem <xref ref="outer-thm-mesotri" /> says that:</p>
+
+<md>\meso{A \cup B} \leq \meso{A} + \meso{B}.</md>
+
+<example>
+	<title>An example of subadditivity</title>
+	<p>Let <m>A = [0,2]</m> and <m>B = [1,3]</m>. Then <m>A \cup B = [0,3]</m> and <m>\meso{A \cup B} = \meso{[0,3]} = 3</m>. But <m>\meso{A} + \meso{B} = 2 + 2 = 4</m>, and indeed <m>3 \leq 4</m> due to the overlap between the two intervals.</p>
+</example>
+
+<p>Finally, here are two nice results whose proofs are left as exercises:</p>
+
+<theorem xml:id="outer-thm-mesotrinv">
+	<title>Translation invariance</title>
+	<statement>
+		<p>The outer measure <m>\meson</m> is translation invariant. That is, for any set <m>A</m> and any real number <m>x</m>, <m >\meso{A} = \meso{A + x}</m>.</p>
+	</statement>
+</theorem>
+
+<theorem xml:id="outer-thm-mesosubset">
+	<title>Subsets behave nicely</title>
+	<statement>
+		<p>If <m>A \subseteq B</m> then <m>\meso{A} \leq \meso{B}</m>.</p>
+	</statement>
+</theorem>
 
 </section>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<section xml:id="sec-measurable-sets" xmlns:xi="http://www.w3.org/2001/XInclude">
+<title>Measurable sets</title>
+  
+<p>The outer measure that we defined in the previous section will be our doorway into defining a more precise measure. While outer measure does a good job of meeting many of our desired properties of measure functions -- including being defined for all subsets of the real numbers, measuring intervals correctly, and being translation invariant -- it has a critical flaw: It isn't <em>countably additive</em>, but rather only subadditive. Yes, that's right, the outer <q>measure</q> isn't a measure at all!</p>
+
+<p>So, our goal is to create a new function, based on outer measure, that actually is a measure. Here it is:</p>
+
+
+  
+</section>
